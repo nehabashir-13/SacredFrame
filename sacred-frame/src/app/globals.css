@@ -1,0 +1,166 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cinzel: 'Cinzel', serif;
+    --font-lora:   'Lora', serif;
+    --font-inter:  'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-parchment text-deep;
+    font-family: var(--font-inter);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-parchment-dark rounded-full; }
+}
+
+@layer components {
+  /* Typography */
+  .font-cinzel { font-family: var(--font-cinzel); }
+  .font-lora   { font-family: var(--font-lora); }
+
+  /* Sacred Frame card */
+  .sf-card {
+    @apply bg-white rounded-2xl border border-parchment-dark shadow-card;
+  }
+
+  /* Gold accent border bottom */
+  .sf-card-gold {
+    @apply sf-card relative overflow-hidden;
+    &::after {
+      content: '';
+      @apply absolute bottom-0 left-0 right-0 h-[3px];
+      background: linear-gradient(90deg, theme('colors.gold.DEFAULT'), theme('colors.gold.light'));
+    }
+  }
+
+  /* Section title with horizontal rule */
+  .sf-section-title {
+    @apply flex items-center gap-3 font-cinzel text-base text-deep mb-4;
+    &::after {
+      content: '';
+      @apply flex-1 h-px bg-parchment-dark;
+    }
+  }
+
+  /* XP pill */
+  .xp-pill {
+    @apply inline-flex items-center gap-1.5 bg-gold/15 border border-gold/40
+           rounded-full px-3 py-1 text-xs font-medium text-gold-dark;
+  }
+
+  /* Badge chip */
+  .badge-chip {
+    @apply inline-flex items-center gap-1 bg-parchment border border-parchment-dark
+           rounded-full px-2.5 py-0.5 text-xs text-deep-2;
+  }
+
+  /* Progress bar */
+  .prog-bar {
+    @apply bg-parchment rounded-full overflow-hidden;
+  }
+  .prog-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, theme('colors.gold.DEFAULT'), theme('colors.gold.light'));
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 cursor-pointer
+           transition-colors duration-200 relative
+           text-white/70 hover:text-white hover:bg-gold/10;
+  }
+  .nav-item.active {
+    @apply text-white bg-gold/20;
+    &::before {
+      content: '';
+      @apply absolute left-0 top-1 bottom-1 w-[3px] bg-gold rounded-r-sm;
+    }
+  }
+
+  /* Book card */
+  .book-card {
+    @apply sf-card p-4 cursor-pointer transition-all duration-200
+           hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  /* Quiz option */
+  .quiz-opt {
+    @apply flex items-center gap-3 p-3 rounded-xl border-2 border-parchment-dark
+           cursor-pointer text-sm text-deep transition-all duration-150
+           hover:border-gold hover:bg-gold/5;
+    &.correct { @apply border-sacred-teal bg-sacred-teal/10 text-sacred-teal; }
+    &.wrong   { @apply border-crimson bg-crimson/5 text-crimson; }
+  }
+
+  /* Streak day circle */
+  .day-circle {
+    @apply w-10 h-10 rounded-full flex flex-col items-center justify-center
+           text-[10px] font-semibold border-2 border-parchment-dark
+           text-deep/50 transition-all duration-300;
+    &.done    { @apply bg-gold border-gold text-deep; }
+    &.today   { @apply bg-crimson border-crimson text-white animate-[pulse-gold_2s_infinite]; }
+    &.locked  { @apply bg-parchment opacity-50; }
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-deep text-gold font-cinzel tracking-wide rounded-xl px-5 py-3
+           border-none cursor-pointer transition-all duration-200
+           hover:bg-deep-3 hover:scale-[1.01] active:scale-[0.99];
+  }
+  .btn-gold {
+    @apply bg-gold text-deep font-semibold rounded-xl px-5 py-3
+           cursor-pointer transition-all duration-200
+           hover:bg-gold-light hover:scale-[1.01];
+  }
+  .btn-ghost {
+    @apply bg-transparent text-deep/60 border border-parchment-dark rounded-xl px-4 py-2.5
+           cursor-pointer transition-all duration-200 hover:bg-parchment-dark;
+  }
+
+  /* Form input */
+  .sf-input {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-parchment-dark
+           bg-white text-sm text-deep outline-none font-sans
+           transition-colors duration-200 focus:border-gold;
+  }
+
+  /* Lock overlay badge */
+  .lock-badge {
+    @apply inline-flex items-center gap-1 bg-crimson/10 border border-crimson/30
+           rounded-full px-2.5 py-0.5 text-[10px] text-crimson;
+  }
+  .free-badge {
+    @apply inline-flex items-center gap-1 bg-sacred-teal/15 border border-sacred-teal/30
+           rounded-full px-2.5 py-0.5 text-[10px] text-sacred-teal;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, theme('colors.gold.DEFAULT'), theme('colors.gold.light'));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Parchment texture overlay */
+  .parchment-texture {
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,26,26,0.03) 0%, transparent 50%);
+  }
+}
